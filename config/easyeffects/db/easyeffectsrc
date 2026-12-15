@@ -6,7 +6,7 @@ visiblePage=pluginsPage
 visiblePlugin=gate#0
 
 [StreamOutputs]
-outputDevice=bluez_output.00_7F_1D_31_44_3C.1
+outputDevice=alsa_output.pci-0000_06_00.6.HiFi__Speaker__sink
 
 [Style]
 forceBreezeTheme=false
@@ -14,4 +14,4 @@ forceBreezeTheme=false
 [Window]
 height=805
 visiblePage=inputPage
-width=751
+width=1512

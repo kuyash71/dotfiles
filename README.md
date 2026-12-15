@@ -1,7 +1,8 @@
 # kvara dotfiles
 
-CachyOS (Arch) + Hyprland 0.56 masaüstü ayarları. Lavanta & altın tema
-(Catppuccin Mocha tabanlı), iki monitör (eDP-1 + DP-1).
+CachyOS (Arch) + Hyprland 0.57 masaüstü ayarları. Lavanta & altın tema
+(Catppuccin Mocha tabanlı), iki monitör (eDP-1 + DP-1); HDMI-A-1'e takılan
+ekran eDP-1'i yansıtır.
 
 ## İçerik
 
@@ -17,6 +18,7 @@ CachyOS (Arch) + Hyprland 0.56 masaüstü ayarları. Lavanta & altın tema
 | `config/easyeffects` | Mikrofon efekt ayarları (`db/` → `~/.config/easyeffects/db/`) |
 | `config/wireplumber` | Bluetooth kulaklık Discord açılınca hands-free (HFP) moduna geçmesin |
 | `config/kitty` | Terminal |
+| `config/zed` | Zed editör ayarları (`settings.json`) |
 | `config/fish` | Kabuk (`fish_variables` bilerek dahil değil) |
 | `config/qt6ct` | Qt uygulamalarının teması |
 | `config/autostart` | Blueman otomatik başlatmasını kapatır (Bluetooth'u KDE bluedevil yönetiyor) |
@@ -70,13 +72,19 @@ Kısayollar config'e yazılmaz; Hyprland yeniden başlayınca ya da config yenil
 normale döner. Komut için bağlantı gerekir:
 `ln -s ~/.config/hypr/scripts/scroll-click.sh ~/.local/bin/scroll-click`
 
-## Makro: ALT + orta tık = W + D + sol tık, SHIFT + orta tık = sol tık
+## Makro (orta tık kombinasyonları + fare yan tuşları)
 
-`macro-hy on` / `macro-hy off` (argümansız: değiştir). Açıkken iki makro var,
-ikisi de oyun modunda çalışır ve aynı komboyla tekrar basınca bırakır:
+`macro-hy on` / `macro-hy off` (argümansız: değiştir), tuş listesi `macro-hy help`;
+ekranda sadece "macro-hy aktif / kapalı" bildirimi çıkar. Hepsi oyun modunda da
+çalışır; basılı tutanlar aynı tuşa tekrar basınca bırakır:
 
 - ALT + orta tık: W + D + sol tık'ı basılı tutar
 - SHIFT + orta tık: sadece sol tık'ı basılı tutar
+- Üst yan tuş (`mouse:276`): sol tık tutuluyorsa hepsini bırakır; değilse
+  basılı her şeyi bırakır, 1'e basar ve sol tık'ı basılı tutar
+- Alt yan tuş (`mouse:275`): 2'ye basar, ardından SHIFT + sağ tık (tek sefer)
+
+Makro açıkken yan tuşların normal işlevi (tarayıcıda geri / ileri) çalışmaz.
 
 Sol tıka kısayol bağlanmıyor: sanal sol tık basılıyken gerçek sol tık
 yutuluyor ve bırakmak imkansızlaşıyordu.
@@ -110,11 +118,23 @@ kaybolur ve uygulamalar efektsiz mikrofona düşer.
 Bluetooth kulaklık (soundcore Liberty 5) her zaman A2DP'de kalır:
 `config/wireplumber/.../51-bluetooth-no-autoswitch.conf` WirePlumber'ın
 "kayıt başlayınca kulaklığı HFP'ye al" davranışını kapatır (HFP'de ses 16 kHz
-mono'ya düşüyordu). Ardour'u **JACK** ile aç (pipewire-jack); ALSA modu Seiren'i
-PipeWire'dan alır, geri gelmezse `systemctl --user restart wireplumber`.
+mono'ya düşüyordu).
 
 ```fish
 sudo pacman -S easyeffects lsp-plugins-lv2 calf
+```
+
+## Zed
+
+Catppuccin Espresso (Blur) [Heavy] teması, Catppuccin Mocha simgeleri; AI,
+telemetri, sekme çubuğu, minimap ve kaydırma çubukları kapalı. Tema ve simgeler
+eklenti olarak kurulur (Zed → Extensions): **Catppuccin Blur**, **Catppuccin
+Icons**. Temada odak gidince başlık çubuğu mat renge dönüyordu;
+`theme_overrides` ile `title_bar.inactive_background` saydam yapıldı. Tema
+ayarındaki değişiklikler Zed yeniden başlatılınca uygulanıyor.
+
+```fish
+sudo pacman -S zed
 ```
 
 ## Kilit ve giriş ekranı
